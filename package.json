@@ -1,6 +1,7 @@
 {
   "name": "vibecheck",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "model": "bun scripts/fetch-model.mjs",

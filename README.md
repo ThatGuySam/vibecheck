@@ -37,7 +37,8 @@ training data and the training code.
 
 ## License
 
-No license has been chosen yet, so all rights are reserved for now.
+[MIT](LICENSE). The model weights are not part of this repository, so the
+license does not cover them.
 
 ## Deploy
 
