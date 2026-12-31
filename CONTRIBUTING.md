@@ -24,6 +24,7 @@ Append one JSON object on its own line to `evals/behavioral.jsonl`:
 | `expect` | `ready` (should score 70 or more) or `revise` (should score under 50) |
 | `tag` | For `revise`, the main problem: `salesy`, `hype`, `extractive`, `dm_pitch`, `vague`, `outsider`, `hidden_comp` or `ai_slop`. Otherwise `none` |
 | `note` | A few words on why |
+| `made_up` | `job post` on any invented job, gig or volunteer opening, so nobody takes it for a real one. The scorer ignores this field |
 
 Other families compare posts. Copy an existing line:
 
