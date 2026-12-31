@@ -6,6 +6,8 @@ browser, so the draft stays on your device.
 
 Live at https://vibecheck.samcarlton.com
 
+<img src="docs/demo.gif" width="390" alt="Four invented posts pasted into Vibe Check: a vague job post scores 28 and a clear one 85; a sales pitch scores 23 and a disclosed self-promo 80.">
+
 The score is an estimate, not a moderator, and it is often wrong. The most useful
 help is an eval case that shows where: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -21,6 +23,7 @@ bun run model         # downloads the 23 MB model from the live page
 bun run eval          # scores evals/ with it
 bun run build && bun run serve   # http://localhost:4321
 bun run test:web      # headless browser check, needs Chromium (set CHROMIUM=path)
+bun run demo          # re-records docs/demo.gif after a build; needs ffmpeg too
 ```
 
 ## Layout

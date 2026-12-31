@@ -9,7 +9,8 @@
     "serve": "bunx serve dist -l 4321",
     "test": "bun test && bun scripts/jobs-eval.mjs",
     "eval": "bun scripts/eval.mjs",
-    "test:web": "bun scripts/web-smoke.ts"
+    "test:web": "bun scripts/web-smoke.ts",
+    "demo": "bun scripts/record-demo.ts"
   },
   "dependencies": {
     "onnxruntime-web": "^1.23.0"
