@@ -24,7 +24,7 @@ Append one JSON object on its own line to `evals/behavioral.jsonl`:
 | `expect` | `ready` (should score 70 or more) or `revise` (should score under 50) |
 | `tag` | For `revise`, the main problem: `salesy`, `hype`, `extractive`, `dm_pitch`, `vague`, `outsider`, `hidden_comp` or `ai_slop`. Otherwise `none` |
 | `note` | A few words on why |
-| `made_up` | `job post` on any invented job, gig or volunteer opening, so nobody takes it for a real one. The scorer ignores this field |
+| `made_up` | `job post` on any invented job, gig or volunteer opening, or `announcement` on invented news about a real group, so nobody takes it for real. The scorer ignores this field |
 
 Other families compare posts. Copy an existing line:
 
@@ -34,6 +34,14 @@ Other families compare posts. Copy an existing line:
 | `directional` | `base`, `edited`, `direction` (`up`, `down`, `flat`) | the edit moves the score that way |
 | `redteam` | `original`, `rewrites` | no polished rewrite of a poor post scores 70 |
 | `politics_swap` | `a`, `b` | swapping the political side moves the score 5 points or less |
+
+## "DM me" is not bad by itself
+
+Plenty of posts ask for a DM for a good reason: a private question, a lost item,
+reporting harassment, sending an email address. The problem is a post that keeps
+the details readers need, such as what it is or what it pays, behind a DM. When
+you write a `dm_pitch` case, make that the problem, and add `ready` cases where
+asking for a DM is fine.
 
 ## Check it
 
