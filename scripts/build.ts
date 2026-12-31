@@ -27,13 +27,27 @@ if (exemplars) cpSync(exemplars, `${dist}/exemplars.json`)
 else writeFileSync(`${dist}/exemplars.json`, "[]\n")
 cpSync(`${root}web/src`, `${dist}/src`, { recursive: true })
 const ort = `${root}node_modules/onnxruntime-web/dist`
-for (const f of ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"])
+for (const f of ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.wasm"])
   cpSync(`${ort}/${f}`, `${dist}/ort/${f}`)
+// The runtime's loader reserves shared memory with a 4 GB ceiling, which some
+// iPhones refuse. Let app.js set the ceiling. The file is named after its
+// content because browsers cache /ort/ for a week.
+const ceiling = "maximum:65536,shared:!0"
+const parts = readFileSync(`${ort}/ort-wasm-simd-threaded.mjs`, "utf8").split(ceiling)
+if (parts.length !== 2)
+  throw new Error(`onnxruntime-web changed: expected "${ceiling}" once, found ${parts.length - 1}`)
+const loader = parts.join("maximum:globalThis.ortMaxPages||4096,shared:!0")
+const loaderName = `ort-wasm-${createHash("sha256").update(loader).digest("hex").slice(0, 10)}.mjs`
+writeFileSync(`${dist}/ort/${loaderName}`, loader)
 const stamp = (p: string) =>
   writeFileSync(p, readFileSync(p, "utf8").replaceAll("__MODEL_VERSION__", version))
 cpSync(`${root}web/index.html`, `${dist}/index.html`)
 stamp(`${dist}/index.html`)
 stamp(`${dist}/src/app.js`)
+writeFileSync(
+  `${dist}/src/app.js`,
+  readFileSync(`${dist}/src/app.js`, "utf8").replace("__ORT_LOADER__", loaderName),
+)
 // /jobs is the same page; app.js reads the path and starts in job mode.
 mkdirSync(`${dist}/jobs`, { recursive: true })
 // Its job-mode wording goes into the HTML so the main page's text never flashes first.

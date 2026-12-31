@@ -1,4 +1,3 @@
-import * as ort from "/ort/ort.wasm.min.mjs"
 import { clean } from "./clean.js"
 import { BANDS, FLAG_INFO, SAMPLES } from "./content.js"
 import { COPY } from "./copy.js"
@@ -11,8 +10,12 @@ const params = new URLSearchParams(location.search)
 const ON_JOBS = /^\/jobs(\/|$)/.test(location.pathname) // /jobs = this page, pre-filled for job seekers
 const DRAFT_KEY = "vibe-jobs-draft" // job posts stay on this device, never in the URL
 
-ort.env.wasm.wasmPaths = "/ort/"
-ort.env.wasm.numThreads = 1
+// The most memory the model may grow to, in 64 KiB pages: 256 MB, then 192 MB.
+// The runtime's own 4 GB ceiling is refused on some iPhones ("Out of memory").
+// The heaviest check uses about 144 MB.
+const MEMORY_PAGES = [4096, 3072]
+let ort = null
+let starts = 0
 
 const state = {
   session: null,
@@ -54,10 +57,54 @@ async function fetchCached(url, onProgress) {
     cache
       .put(
         url,
-        new Response(buf.slice(), { headers: { "content-type": "application/octet-stream" } }),
+        new Response(buf, { headers: { "content-type": "application/octet-stream" } }),
       )
       .catch(() => {})
   return buf.buffer
+}
+
+async function startSession(model) {
+  let failure
+  for (const pages of MEMORY_PAGES) {
+    try {
+      globalThis.ortMaxPages = pages
+      // The runtime remembers a failed start, so each new try imports a fresh copy.
+      ort = await import(`/ort/ort.wasm.min.mjs${starts++ ? `?start=${starts}` : ""}`)
+      ort.env.wasm.wasmPaths = {
+        mjs: "/ort/__ORT_LOADER__",
+        wasm: "/ort/ort-wasm-simd-threaded.wasm",
+      }
+      ort.env.wasm.numThreads = 1
+      state.session = await ort.InferenceSession.create(model, {
+        executionProviders: ["wasm"],
+        graphOptimizationLevel: "all",
+      })
+      await run(["warm up"])
+      return
+    } catch (e) {
+      state.session = null
+      failure = e
+    }
+  }
+  throw failure
+}
+
+function start() {
+  load()
+    .then(update)
+    .catch((e) => {
+      const status = $("#status")
+      status.textContent = `Couldn't load the model (${e.message}). `
+      const retry = document.createElement("button")
+      retry.type = "button"
+      retry.className = "link"
+      retry.textContent = "Try again"
+      retry.addEventListener("click", () => {
+        status.textContent = "Loading the vibe model…"
+        start()
+      })
+      status.append(retry)
+    })
 }
 
 async function load() {
@@ -75,11 +122,7 @@ async function load() {
       : `Loading the vibe model… ${mb} MB`
   })
   status.textContent = "Warming up…"
-  state.session = await ort.InferenceSession.create(model, {
-    executionProviders: ["wasm"],
-    graphOptimizationLevel: "all",
-  })
-  await run(["warm up"])
+  await startSession(model)
   status.textContent = ""
   document.body.classList.add("ready")
   fetch("/exemplars.json")
@@ -361,11 +404,7 @@ function init() {
       }
     } catch {}
   })
-  load()
-    .then(update)
-    .catch((e) => {
-      $("#status").textContent = `Couldn't load the model (${e.message}). Try reloading.`
-    })
+  start()
 }
 
 init()

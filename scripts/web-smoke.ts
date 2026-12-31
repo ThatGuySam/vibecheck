@@ -1,5 +1,7 @@
 // Headless smoke test: iPhone emulation, types a draft, checks the score renders,
 // times it, and fails if the draft ever shows up in the address or a request.
+// Like some iPhones, it refuses shared memory with a ceiling over 256 MB
+// (SHARED_LIMIT sets another number of 64 KiB pages).
 
 import { chromium, devices } from "playwright-core"
 
@@ -24,6 +26,16 @@ const browser = await chromium.launch({
 try {
   const ctx = await browser.newContext({ ...devices["iPhone 13"] })
   const page = await ctx.newPage()
+  await page.addInitScript(
+    (limit) => {
+      const Real = WebAssembly.Memory
+      WebAssembly.Memory = function (d: WebAssembly.MemoryDescriptor & { shared?: boolean }) {
+        if (d.shared && (d.maximum ?? 0) > limit) throw new RangeError("Out of memory")
+        return new Real(d)
+      } as unknown as typeof WebAssembly.Memory
+    },
+    Number(process.env.SHARED_LIMIT || 4096),
+  )
   const errors: string[] = []
   const marker = "zzdraftmarkerzz"
   const leaked: string[] = []
