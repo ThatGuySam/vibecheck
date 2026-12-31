@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Techlahoma Vibe Check</title>
+  <meta name="description" content="Not getting replies in the Techlahoma Slack? Paste your post to see how it reads to members and what to change. Free. Runs on your device.">
+  <meta name="theme-color" content="#F8C702">
+  <meta property="og:title" content="Techlahoma Vibe Check">
+  <meta property="og:description" content="Not getting replies in the Techlahoma Slack? See how your post reads and what to change.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+  <link rel="modulepreload" href="/ort/ort.wasm.min.mjs">
+  <link rel="preload" href="/model/vibe.int8.onnx?v=__MODEL_VERSION__" as="fetch" crossorigin>
+  <link rel="stylesheet" href="/src/styles.css?v=__MODEL_VERSION__">
+</head>
+<body>
+  <header>
+    <p class="kicker">TECH<span>LAHOMA</span> <span class="beta">beta</span></p>
+    <h1>Vibe Check</h1>
+    <p class="sub">Not getting replies? See how your post reads here.</p>
+  </header>
+
+  <main>
+    <label for="msg" class="sr-only">Your Slack message</label>
+    <textarea id="msg" rows="3" placeholder="Paste a post you sent or plan to send" autocomplete="off" autocapitalize="sentences" spellcheck="true"></textarea>
+    <p id="status" class="status" aria-live="polite">Loading the vibe model…</p>
+    <p id="hint" class="hint">Stays on your device. <button id="example" type="button" class="link">Try an example</button> <a href="/jobs" class="jobs-link">Looking for work? Build your post</a></p>
+    <section id="coach" hidden aria-labelledby="coach-h">
+      <h2 id="coach-h" class="sr-only">Step by step</h2>
+      <p class="hint">Stays on your device. Delete any line you don't need. <button id="example-post" type="button" class="link">Show me an example</button> <button id="reset" type="button" class="link">Start over</button></p>
+      <div id="progress" class="progress" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="step" class="step"></div>
+      <div id="actions" class="actions"></div>
+      <details class="more" id="checklist-wrap">
+        <summary>All checks</summary>
+        <div id="checklist"></div>
+      </details>
+    </section>
+
+    <section id="result" hidden>
+      <div id="score" class="score" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="reasons" class="reasons"></div>
+    </section>
+
+    <details class="more">
+      <summary>More</summary>
+
+      <h2 id="ex-h">Examples</h2>
+      <div id="samples" class="chips" role="group" aria-labelledby="ex-h"></div>
+
+      <h2 id="style-h">Score style</h2>
+      <div class="chips" role="group" aria-labelledby="style-h">
+        <button type="button" class="chip" data-view="vibe">Vibe</button>
+        <button type="button" class="chip" data-view="grade">Grade</button>
+        <button type="button" class="chip" data-view="fresh">Fresh-o-meter</button>
+        <button type="button" class="chip" data-view="meter">Meter</button>
+      </div>
+
+      <h2>Share</h2>
+      <button id="share" type="button" class="chip">Share this page</button>
+
+      <h2>How this works</h2>
+      <p>A small language model, about 23 MB, runs in your browser. Your message is scored on your device. It is never sent anywhere or added to the page address. <span id="timing"></span></p>
+      <p>It learned from practice messages written to match the <a href="https://www.techlahoma.org/code-of-conduct/#slack-policies">Techlahoma Slack policies</a>, moderator guidance and posts by community leaders. It was then tested on real Techlahoma posts.</p>
+      <p>The score is an estimate of how a post will land. It cannot promise replies. It is a sanity check, not a moderator. When you are unsure, ask in #ask-a-mod.</p>
+
+      <h2>What good communities agree on</h2>
+      <ul class="norms">
+        <li><b>Match the channel.</b> Post once, where it fits.</li>
+        <li><b>Share in context, don't pitch.</b> Members aren't a lead list.</li>
+        <li><b>Respect people's time.</b> Small, specific asks. Offer something back.</li>
+        <li><b>Put the details in the post.</b> No "DM me for details".</li>
+        <li><b>Disclose your stake</b> when you share your own thing.</li>
+        <li><b>State the pay</b> on job posts.</li>
+      </ul>
+      <p class="small muted">From a review of 155 community guidelines, including <a href="https://news.ycombinator.com/newsguidelines.html">Hacker News</a>, <a href="https://www.writethedocs.org/slack/">Write the Docs</a> and <a href="https://www.reactiflux.com/promotion">Reactiflux</a>. Made for the <a href="https://www.techlahoma.org/">Techlahoma</a> community.</p>
+    </details>
+  </main>
+  <script type="module" src="/src/app.js?v=__MODEL_VERSION__"></script>
+</body>
+</html>

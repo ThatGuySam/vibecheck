@@ -1,0 +1,19 @@
+{
+  "max_len": 256,
+  "flags": [
+    "salesy",
+    "hype",
+    "extractive",
+    "dm_pitch",
+    "vague",
+    "outsider",
+    "hidden_comp",
+    "ai_slop"
+  ],
+  "lowercase": true,
+  "calibration": {
+    "a": 0.9006113435574469,
+    "b": 0.08943688549095442,
+    "fit_on": "real dev n=255 (x3 weight) + synthetic val n=435"
+  }
+}

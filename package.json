@@ -1,0 +1,20 @@
+{
+  "name": "vibecheck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "model": "bun scripts/fetch-model.mjs",
+    "build": "bun scripts/build.ts",
+    "serve": "bunx serve dist -l 4321",
+    "test": "bun test && bun scripts/jobs-eval.mjs",
+    "eval": "bun scripts/eval.mjs",
+    "test:web": "bun scripts/web-smoke.ts"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.23.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "playwright-core": "^1.55.0"
+  }
+}

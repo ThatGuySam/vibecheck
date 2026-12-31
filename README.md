@@ -1,0 +1,45 @@
+# Vibe Check
+
+A static web page that scores a draft Techlahoma Slack post from 0 to 100 for how
+it will probably land, and lists reasons with fixes. A small model runs in the
+browser, so the draft stays on your device.
+
+Live at https://vibecheck.samcarlton.com
+
+The score is an estimate, not a moderator, and it is often wrong. The most useful
+help is an eval case that shows where: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Run it
+
+Needs [Bun](https://bun.sh).
+
+```sh
+bun install
+bun test              # checks the eval files; no model needed
+bun run test          # the same, plus the job-post coach checks
+bun run model         # downloads the 23 MB model from the live page
+bun run eval          # scores evals/ with it
+bun run build && bun run serve   # http://localhost:4321
+bun run test:web      # headless browser check, needs Chromium (set CHROMIUM=path)
+```
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `evals/` | Invented test posts with the expected verdict |
+| `web/` | The page. `web/src/jobs-check.js` is the rule-based job-post coach |
+| `scripts/` | Build, eval, model download and browser check |
+| `test/` | Checks that run on every pull request |
+
+Some things are not in this repository: tests made from real members' posts, the
+training data and the training code.
+
+## License
+
+No license has been chosen yet, so all rights are reserved for now.
+
+## Deploy
+
+`bun run build` then `bunx wrangler deploy`. Only the owner of the
+`vibecheck.samcarlton.com` domain can do this.
