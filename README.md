@@ -38,7 +38,9 @@ training data and the training code.
 ## License
 
 [MIT](LICENSE). The model weights are not part of this repository, so the
-license does not cover them.
+license does not cover them. `web/public/model/vocab.txt` comes from the base model,
+[all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2),
+which is Apache 2.0.
 
 ## Deploy
 
