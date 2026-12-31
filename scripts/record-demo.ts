@@ -42,7 +42,8 @@ try {
     await page.waitForSelector("#result:not([hidden]) .score .num")
     await page.waitForTimeout(800) // let the score and reasons settle
     console.log(label, await page.textContent("#score .num"))
-    await shot(3)
+    // Time to read the post, then the score: longer posts hold longer.
+    await shot(Math.round(Math.max(7, 3 + post(label).split(/\s+/).length / 5)))
   }
   // ffmpeg's concat list needs the last file twice to honour its duration.
   mkdirSync(new URL("../docs", import.meta.url).pathname, { recursive: true })
